@@ -1,0 +1,61 @@
+[0.023s] Invoking command in '/home/quadruped/Desktop/LeggedRobot/mcl_quadruped_pkgs/build/mcl_quadruped_msgs': CMAKE_PREFIX_PATH=/nix/store/3v3xv2s6q0l60rq2ssy4a8vj3ir7sjph-ros-env _=/nix/store/yh6qg1nsi5h2xblcr67030pz58fsaxx3-coreutils-9.6/bin/env buildPhase={ echo "------------------------------------------------------------";
+  echo " WARNING: the existence of this path is not guaranteed.";
+  echo " It is an internal implementation detail for pkgs.mkShell.";
+  echo "------------------------------------------------------------";
+  echo;
+  # Record all build inputs as runtime dependencies
+  export;
+} >> "$out" shellHook=alias start_gui="nixGLIntel ros2 run mcl_quadruped_gui mcl_quadruped_gui --force-discover"
+alias qt_designer='QT_QPA_PLATFORM=xcb nixGLIntel designer'
+export PS1="(gui) $PS1" /nix/store/8jljd7zhwwcpqmfj3cz18nbr9x4dilf1-python3.12-cmake-3.31.5/bin/cmake /home/quadruped/Desktop/LeggedRobot/mcl_quadruped_pkgs/msgs -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/quadruped/Desktop/LeggedRobot/mcl_quadruped_pkgs/install/mcl_quadruped_msgs
+[0.746s] -- The C compiler identification is GNU 14.2.1
+[1.160s] -- The CXX compiler identification is GNU 14.2.1
+[1.194s] -- Detecting C compiler ABI info
+[1.458s] -- Detecting C compiler ABI info - done
+[1.645s] -- Check for working C compiler: /nix/store/8v6k283dpbc0qkdq81nb6mrxrgcb10i1-gcc-wrapper-14-20241116/bin/gcc - skipped
+[1.646s] -- Detecting C compile features
+[1.647s] -- Detecting C compile features - done
+[1.957s] -- Detecting CXX compiler ABI info
+[2.243s] -- Detecting CXX compiler ABI info - done
+[2.437s] -- Check for working CXX compiler: /nix/store/8v6k283dpbc0qkdq81nb6mrxrgcb10i1-gcc-wrapper-14-20241116/bin/g++ - skipped
+[2.437s] -- Detecting CXX compile features
+[2.437s] -- Detecting CXX compile features - done
+[2.692s] -- Found ament_cmake: 1.3.11 (/nix/store/3v3xv2s6q0l60rq2ssy4a8vj3ir7sjph-ros-env/share/ament_cmake/cmake)
+[3.091s] -- Found Python3: /nix/store/3v3xv2s6q0l60rq2ssy4a8vj3ir7sjph-ros-env/bin/python3 (found version "3.12.9") found components: Interpreter
+[3.262s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[3.315s] -- Found std_msgs: 4.2.4 (/nix/store/3v3xv2s6q0l60rq2ssy4a8vj3ir7sjph-ros-env/share/std_msgs/cmake)
+[3.420s] -- Found rosidl_generator_c: 3.1.6 (/nix/store/3v3xv2s6q0l60rq2ssy4a8vj3ir7sjph-ros-env/share/rosidl_generator_c/cmake)
+[3.430s] -- Found rosidl_adapter: 3.1.6 (/nix/store/3v3xv2s6q0l60rq2ssy4a8vj3ir7sjph-ros-env/share/rosidl_adapter/cmake)
+[3.450s] -- Found rosidl_generator_cpp: 3.1.6 (/nix/store/3v3xv2s6q0l60rq2ssy4a8vj3ir7sjph-ros-env/share/rosidl_generator_cpp/cmake)
+[3.485s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[3.518s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[3.598s] -- Found sensor_msgs: 4.2.4 (/nix/store/3v3xv2s6q0l60rq2ssy4a8vj3ir7sjph-ros-env/share/sensor_msgs/cmake)
+[3.672s] -- Found rosidl_default_generators: 1.2.0 (/nix/store/3v3xv2s6q0l60rq2ssy4a8vj3ir7sjph-ros-env/share/rosidl_default_generators/cmake)
+[3.749s] [31mCMake Error at CMakeLists.txt:24 (find_package):
+[3.749s]   By not providing "Findpython_cmake_module.cmake" in CMAKE_MODULE_PATH this
+[3.749s]   project has asked CMake to find a package configuration file provided by
+[3.750s]   "python_cmake_module", but CMake did not find one.
+[3.750s] 
+[3.750s]   Could not find a package configuration file provided by
+[3.750s]   "python_cmake_module" with any of the following names:
+[3.750s] 
+[3.750s]     python_cmake_moduleConfig.cmake
+[3.750s]     python_cmake_module-config.cmake
+[3.750s] 
+[3.750s]   Add the installation prefix of "python_cmake_module" to CMAKE_PREFIX_PATH
+[3.750s]   or set "python_cmake_module_DIR" to a directory containing one of the above
+[3.751s]   files.  If "python_cmake_module" provides a separate development package or
+[3.751s]   SDK, be sure it has been installed.
+[3.751s] 
+[3.751s] [0m
+[3.751s] -- Configuring incomplete, errors occurred!
+[3.760s] Invoked command in '/home/quadruped/Desktop/LeggedRobot/mcl_quadruped_pkgs/build/mcl_quadruped_msgs' returned '1': CMAKE_PREFIX_PATH=/nix/store/3v3xv2s6q0l60rq2ssy4a8vj3ir7sjph-ros-env _=/nix/store/yh6qg1nsi5h2xblcr67030pz58fsaxx3-coreutils-9.6/bin/env buildPhase={ echo "------------------------------------------------------------";
+  echo " WARNING: the existence of this path is not guaranteed.";
+  echo " It is an internal implementation detail for pkgs.mkShell.";
+  echo "------------------------------------------------------------";
+  echo;
+  # Record all build inputs as runtime dependencies
+  export;
+} >> "$out" shellHook=alias start_gui="nixGLIntel ros2 run mcl_quadruped_gui mcl_quadruped_gui --force-discover"
+alias qt_designer='QT_QPA_PLATFORM=xcb nixGLIntel designer'
+export PS1="(gui) $PS1" /nix/store/8jljd7zhwwcpqmfj3cz18nbr9x4dilf1-python3.12-cmake-3.31.5/bin/cmake /home/quadruped/Desktop/LeggedRobot/mcl_quadruped_pkgs/msgs -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/quadruped/Desktop/LeggedRobot/mcl_quadruped_pkgs/install/mcl_quadruped_msgs

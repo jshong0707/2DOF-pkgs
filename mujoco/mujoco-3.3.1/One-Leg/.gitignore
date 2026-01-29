@@ -1,0 +1,6 @@
+build/
+CMakeFiles/
+data/
+.vscode/
+
+*.o

@@ -1,0 +1,220 @@
+<mujoco model="Yalla">
+  <compiler angle="radian" meshdir="assets/meshes/"/>
+
+  <include file="./materials.xml"/>
+
+  <option timestep="0.001" integrator="RK4" gravity = "0 0 -9.81" cone="elliptic" impratio="100"/>
+
+  <default>
+    <default class="Yalla">
+      <geom friction="0.6" margin="0.001" condim="1"/>
+      <joint axis="0 0 -1" armature="0.01" damping="2" stiffness="0" frictionloss="0.2"/>
+
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+
+      <default class="collision">
+        <geom group="3" type="capsule"/>
+        <default class="foot">
+          <geom size="0.022" pos="-0.002 0 -0.213" priority="1" solimp="0.015 1 0.031" condim="6"
+            friction="0.8 0.02 0.01"/>
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="dark"  rgba="0.2 0.2 0.2 1" />
+    <material name="metal" rgba=".9 .95 .95 1"/>
+    <material name="black" rgba="0 0 0 1"/>
+    <material name="white" rgba="1 1 1 1"/>
+    <material name="gray"  rgba="0.671705 0.692426 0.774270 1"/>
+
+    <mesh name="body_link" file="body_link.STL"/>
+    <mesh name="FL_link1" file="FL_link1.STL"/>
+    <mesh name="FL_link2" file="FL_link2.STL"/>
+    <mesh name="FL_link3" file="FL_link3.STL"/>
+    <mesh name="FR_link1" file="FR_link1.STL"/>
+    <mesh name="FR_link2" file="FR_link2.STL"/>
+    <mesh name="FR_link3" file="FR_link3.STL"/>
+    <mesh name="RL_link1" file="RL_link1.STL"/>
+    <mesh name="RL_link2" file="RL_link2.STL"/>
+    <mesh name="RL_link3" file="RL_link3.STL"/>
+    <mesh name="RR_link1" file="RR_link1.STL"/>
+    <mesh name="RR_link2" file="RR_link2.STL"/>
+    <mesh name="RR_link3" file="RR_link3.STL"/>
+
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+  </asset>
+
+  <worldbody>
+
+  <camera name="sideview" pos="3 0 1" euler="0 0 90" fovy="45"/>
+  <light name="light"
+       pos="0 0 2"
+       cutoff="180"
+       diffuse="0.8 0.8 0.8"
+       ambient="0.3 0.3 0.3"
+       attenuation="1 0 0" />
+
+
+  <!-- 바닥 -->
+  <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+
+    <!-- Base body promoted to a dynamic body with freejoint -->
+    <body name="body_link">
+      <!-- URDF inertial of body_link: mass=7.2731, I=[0.058794 0.19689 0.22687] at COM --> 
+      <inertial pos="-0.002062 -4e-06 -0.005146" quat="0 0.707107 0 0.707107" mass="7.2731" diaginertia="0.22687 0.19689 0.058794"/>
+      <freejoint/>
+      
+      <!-- IMU site on the body (adjust pos as needed) -->
+      <site name="imu" pos="0 0 0" size="0.1 0.05 0.05" rgba="0 0.5 0 0.0" />
+
+      <geom type="mesh" mesh="body_link" material="dark" class="visual" />
+      <geom type="box" size="0.19 0.13 0.07" class="collision" />
+
+      <!-- ================= FRONT-LEFT LEG (FL) ================= -->
+      <body name="FLHAA_link" pos="0.2805 0.09 -0.01">
+        <inertial pos="0 0.0735 0" quat="0.5 0.5 -0.5 0.5" mass="1.6921" diaginertia="0.005706 0.004621 0.002944"/>
+        <joint name="FLHAA" pos="0 0 0" axis="1 0 0"/>
+        <geom type="mesh" mesh="FL_link1" material="dark" class="visual" />
+        <geom type="cylinder" size="0.055 0.09675"  pos="0 0.0735 0" quat="0.5 0.5 -0.5 0.5" class="collision" />
+
+        <body name="FLHIP_link" pos="0 0.0735 0">
+          <inertial pos="-0.125 0 0" quat="0 0.707107 0 0.707107" mass="0.70171" diaginertia="0.004814 0.004777 0.000192"/>
+          <joint name="FLHIP" pos="0 0 0" axis="0 -1 0"/>
+          <geom type="mesh" mesh="FL_link2" material="gray" class="visual" />
+          <geom type="capsule" size="0.0125 0.1125" pos="-0.125 0 0" quat="0 0.707107 0 0.707107" class="collision" />
+
+          <body name="FLKNEE_link" pos="-0.25 0 0">
+            <inertial pos="-0.125 0 0" quat="0 0.707107 0 0.707107" mass="0.28902" diaginertia="0.001958 0.001948 3.7e-05"/>
+            <joint name="FLKNEE" pos="0 0 0" axis="0 -1 0"/>
+            <geom type="mesh" mesh="FL_link3" material="gray" class="visual" />
+            <geom type="capsule" size="0.0075 0.1175" pos="-0.125 0 0" quat="0 0.707107 0 0.707107" class="collision" />
+
+            <!-- Foot contact site (adjust pos to true contact point if needed) -->
+            <site name="FL_foot" pos="-0.25 0 0" size="0.0075" rgba="0 0.5 0 0.0"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- ================= FRONT-RIGHT LEG (FR) ================= -->
+      <body name="FRHAA_link" pos="0.2805 -0.09 -0.01">
+        <inertial pos="0 -0.0735 0" quat="0.5 0.5 -0.5 0.5" mass="1.6921" diaginertia="0.005706 0.004621 0.002944"/>
+        <joint name="FRHAA" pos="0 0 0" axis="1 0 0"/>
+        <geom type="mesh" mesh="FR_link1" material="dark" class="visual" />
+        <geom type="cylinder" size="0.055 0.09675"  pos="0 -0.0735 0" quat="0.5 0.5 -0.5 0.5" class="collision" />
+
+        <body name="FRHIP_link" pos="0 -0.0735 0">
+          <inertial pos="-0.125 0 0" quat="0 0.707107 0 0.707107" mass="0.70171" diaginertia="0.004814 0.004777 0.000192"/>
+          <joint name="FRHIP" pos="0 0 0" axis="0 -1 0"/>
+          <geom type="mesh" mesh="FR_link2" material="gray" class="visual" />
+          <geom type="capsule" size="0.0125 0.1125" pos="-0.125 0 0" quat="0 0.707107 0 0.707107" class="collision" />
+
+          <body name="FRKNEE_link" pos="-0.25 0 0">
+            <inertial pos="-0.125 0 0" quat="0 0.707107 0 0.707107" mass="0.28902" diaginertia="0.001958 0.001948 3.7e-05"/>
+            <joint name="FRKNEE" pos="0 0 0" axis="0 -1 0"/>
+            <geom type="mesh" mesh="FR_link3" material="gray" class="visual" />
+            <geom type="capsule" size="0.0075 0.1175" pos="-0.125 0 0" quat="0 0.707107 0 0.707107" class="collision" />
+
+            <!-- Foot contact site (adjust pos to true contact point if needed) -->
+            <site name="FR_foot" pos="-0.25 0 0" size="0.0075" rgba="0 0.5 0 0.0"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- ================= REAR-LEFT LEG (RL) ================= -->
+      <body name="RLHAA_link" pos="-0.2805 0.09 -0.01">
+        <inertial pos="0 0.0735 0" quat="0.5 0.5 -0.5 0.5" mass="1.7025" diaginertia="0.005613 0.004652 0.002841"/>
+        <joint name="RLHAA" pos="0 0 0" axis="1 0 0"/>
+        <geom type="mesh" mesh="RL_link1" material="dark" class="visual" />
+        <geom type="cylinder" size="0.055 0.09675"  pos="0 0.0735 0" quat="0.5 0.5 -0.5 0.5" class="collision" />
+
+        <body name="RLHIP_link" pos="0 0.0735 0">
+          <inertial pos="-0.125 0 0" quat="0 0.707107 0 0.707107" mass="0.70171" diaginertia="0.004814 0.004777 0.000192"/>
+          <joint name="RLHIP" pos="0 0 0" axis="0 -1 0"/>
+          <geom type="mesh" mesh="RL_link2" material="gray" class="visual" />
+          <geom type="capsule" size="0.0125 0.1125" pos="-0.125 0 0" quat="0 0.707107 0 0.707107" class="collision" />
+
+          <body name="RLKNEE_link" pos="-0.25 0 0">
+            <inertial pos="-0.125 0 0" quat="0 0.707107 0 0.707107" mass="0.28902" diaginertia="0.001958 0.001948 3.7e-05"/>
+            <joint name="RLKNEE" pos="0 0 0" axis="0 -1 0"/>
+            <geom type="mesh" mesh="RL_link3" material="gray" class="visual" />
+            <geom type="capsule" size="0.0075 0.1175" pos="-0.125 0 0" quat="0 0.707107 0 0.707107" class="collision" />
+
+            <!-- Foot contact site (adjust pos to true contact point if needed) -->
+            <site name="RL_foot" pos="-0.25 0 0" size="0.0075" rgba="0 0.5 0 0.0"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- ================= REAR-RIGHT LEG (RR) ================= -->
+      <body name="RRHAA_link" pos="-0.2805 -0.09 -0.01">
+        <inertial pos="0 -0.0735 0" quat="0.5 0.5 -0.5 0.5" mass="1.7025" diaginertia="0.005613 0.004652 0.002841"/>
+        <joint name="RRHAA" pos="0 0 0" axis="1 0 0"/>
+        <geom type="mesh" mesh="RR_link1" material="dark" class="visual" />
+        <geom type="cylinder" size="0.055 0.09675"  pos="0 -0.0735 0" quat="0.5 0.5 -0.5 0.5" class="collision" />
+
+        <body name="RRHIP_link" pos="0 -0.0735 0">
+          <inertial pos="-0.125 0 0" quat="0 0.707107 0 0.707107" mass="0.70171" diaginertia="0.004814 0.004777 0.000192"/>
+          <joint name="RRHIP" pos="0 0 0" axis="0 -1 0"/>
+          <geom type="mesh" mesh="RR_link2" material="gray" class="visual" />
+          <geom type="capsule" size="0.0125 0.1125" pos="-0.125 0 0" quat="0 0.707107 0 0.707107" class="collision" />
+
+          <body name="RRKNEE_link" pos="-0.25 0 0">
+            <inertial pos="-0.125 0 0" quat="0 0.707107 0 0.707107" mass="0.28902" diaginertia="0.001958 0.001948 3.7e-05"/>
+            <joint name="RRKNEE" pos="0 0 0" axis="0 -1 0"/>
+            <geom type="mesh" mesh="RR_link3" material="gray" class="visual" />
+            <geom type="capsule" size="0.0075 0.1175" pos="-0.125 0 0" quat="0 0.707107 0 0.707107" class="collision" />
+
+            <!-- Foot contact site (adjust pos to true contact point if needed) -->
+            <site name="RR_foot" pos="-0.25 0 0" size="0.0075" rgba="0 0.5 0 0.0"/>
+          </body>
+        </body>
+      </body> 
+
+    </body> <!-- end of body_link -->
+  </worldbody>
+
+  <!-- Actuators mapped to q1..q12 (range/limit can be adjusted as needed) -->
+  <actuator>
+    <!-- Front Left -->
+    <motor joint="FLHAA"   ctrlrange="-60 60" gear="1"/>
+    <motor joint="FLHIP"   ctrlrange="-60 60" gear="1"/>
+    <motor joint="FLKNEE"  ctrlrange="-60 60" gear="1"/>
+
+    <!-- Front Right -->
+    <motor joint="FRHAA"   ctrlrange="-60 60" gear="1"/>
+    <motor joint="FRHIP"   ctrlrange="-60 60" gear="1"/>
+    <motor joint="FRKNEE"  ctrlrange="-60 60" gear="1"/>
+
+    <!-- Rear Left -->
+    <motor joint="RLHAA"   ctrlrange="-60 60" gear="1"/>
+    <motor joint="RLHIP"   ctrlrange="-60 60" gear="1"/>
+    <motor joint="RLKNEE"  ctrlrange="-60 60" gear="1"/>
+
+    <!-- Rear Right -->
+    <motor joint="RRHAA"  ctrlrange="-60 60" gear="1"/>
+    <motor joint="RRHIP"  ctrlrange="-60 60" gear="1"/>
+    <motor joint="RRKNEE" ctrlrange="-60 60" gear="1"/>
+  </actuator>
+
+  <!-- Sensors from original XML -->
+  <sensor>
+    <!-- IMU on body_link (site='imu') -->
+    <framelinvel   name="trunk_vel" objtype="site" objname="imu"/>
+    <gyro          name="imu_gyro"  site="imu"/>
+    <accelerometer name="imu_accl"  site="imu"/>
+    <framepos      name="trunk_pos" objtype="site" objname="imu"/>
+
+    <!-- Foot force sensors (sites on link3 bodies; adjust positions as needed) -->
+    <force site="FL_foot" name="front_foot_force_left"/>
+    <force site="FR_foot" name="front_foot_force_right"/>
+    <force site="RL_foot" name="back_foot_force_left"/>
+    <force site="RR_foot" name="back_foot_force_right"/>
+  </sensor>
+</mujoco>
